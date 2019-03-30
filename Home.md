@@ -15,7 +15,7 @@ Cyanic is built on top of the following technologies and libraries:
 
 ## Note to the Community
 
-Cyanic was heavily inspired by MvRx. It borrows heavily from its API and overall concept. Feil, Feil, & Feil GmbH created Cyanic with the intention of a quality of life improvement for our iOS team as well as creating a similar native code base with our Android team.
+Cyanic was heavily inspired by MvRx therefore, it borrows heavily from its API and overall concept. Feil, Feil, & Feil GmbH created Cyanic with the goal of improving quality of life for our iOS team. This framework allows our iOS team to have a similar code base as our Android team (who use MvRx).
 
 # Core Concepts
 
