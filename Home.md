@@ -37,7 +37,7 @@ A ViewModel's State can be accessed with the following methods:
 
 *ViewModel's `setState` method*   
 
-```
+```swift
 yourViewModel.withState { (state: YourState) -> Void in
     ... your logic here ...
 }
@@ -45,7 +45,7 @@ yourViewModel.withState { (state: YourState) -> Void in
 It is run asynchronously on a background thread. All setState closures are run before any withState closures to ensure you have the latest
 State in all your reads. For example:
 
-```
+```swift
 // state.foo == "Hi"
 
 yourViewModel.withState { (state: YourState) -> Void in
@@ -63,7 +63,7 @@ yourViewModel.withState { (state: YourState) -> Void in
 // "Hello, World!"
 ```
 *Global `withState` function*
-```
+```swift
 withState(yourViewModel) { (state: YourState) -> Void in
     ... your logic here ...
 }
@@ -71,7 +71,7 @@ withState(yourViewModel) { (state: YourState) -> Void in
 Unlike the ViewModel's `withState` method, this one is run synchronously on the current thread.
 
 You can also access multiple States using the other global `withState` overloads:
-```
+```swift
 withState(yourViewModel, yourOtherViewModel) { ... }
 
 withState(yourViewModel, yourOtherViewModel, yourThirdViewModel) { ... }
@@ -84,7 +84,7 @@ withState(yourViewModel, yourOtherViewModel, yourThirdViewModel, yourFourthViewM
 The ViewModel is the only object capable of mutating its State by calling its `setState` method.  The following mutates the underlying
 State in a background thread:
 
-```
+```swift
 yourViewModel.setState { (currentState: inout YourState) -> Void in
     ... your mutation logic here ...
 }
@@ -100,7 +100,7 @@ There are three ways to subscribe to State:
 The `invalidate` method in `CyanicViewController` and `ComponentViewController` is called any their viewModel(s)' State changes. You
 may get the current State in the method by doing the following:
 
-```
+```swift
 override func invalidate() {
     withState(yourViewModel) { (currentState: YourState) -> Void in
         ... your logic here ...
@@ -111,7 +111,7 @@ If you want a more granular scope, you may target properties from State specific
 
 **NOTE**: we recommend using type annotations here due to the fact that the compiler may not be able to infer types.
 
-```
+```swift
 // Not so verbose
 yourViewModel.selectSubscribe(to: \YourState.foo) { (foo: String) -> Void in 
     ... your logic here ...
@@ -160,7 +160,7 @@ yourViewModel.asyncSubscribe(
 
 Set up for implementing the reactive UICollectionView provided by Cyanic is exteremly simple! All you have to do is define a `.sourcery.yml` and input the
 following configuration (assuming you're in the root directory of your project):
-```
+```swift
 sources:
     - Pods/Cyanic/Sources/Protocols
 templates:
@@ -212,7 +212,7 @@ Some additional functionality:
 
 A super simple example.
 
-```
+```swift
 class YourComponentVC: ComponentViewController {
 
     ... other stuff ...
@@ -259,7 +259,7 @@ flexible as possible and the only method with custom logic is **viewDidLoad** wh
 
 A very basic example:
 
-```
+```swift
 class YourVC: CyanicViewController {
     ... other things ...
 
@@ -306,7 +306,7 @@ Annotate it with AutoEquatable, AutoHashable, and Component.  (These will be rea
 
 In this example, we are creating defaultValue for `foo`, we're opting out of Equatable and Hashable for `nonHashableProperty`, and we exclude
 `description` from code generation.
-```
+```swift
 // sourcery: AutoEquatable,AutoHashable
 // sourcery: Component = YourComponent
 protocol YourComponentType: StaticHeightComponent, CustomStringConvertible {
@@ -338,7 +338,7 @@ extension YourComponentType { // You can also define other protocols
 Create the struct that conforms to `YourComponentType`. Annotate it with AutoGenerateComponent, AutoGenerateComponentExtension, and
 ComponentLayout.
 
-```
+```swift
 // sourcery: AutoGenerateComponent,AutoGenerateComponentExtension
 // sourcery: ComponentLayout = YourComponentLayout
 struct YourComponent: YourComponentType {
@@ -349,7 +349,7 @@ struct YourComponent: YourComponentType {
 
 Create the custom ComponentLayout and implement your view logic inside the initializer
 
-```
+```swift
 class YourComponentLayout: SizeLayout<UIView>, ComponentLayout {
 
     init(component: YourComponent) {
@@ -365,7 +365,7 @@ In your terminal, navigate to the root directory of your project and run `Pods/S
 Sourcery will generate the following:
 
 In `YourComponent.swift`
-```
+```swift
 // sourcery: AutoGenerateComponent,AutoGenerateComponentExtension
 // sourcery: ComponentLayout = YourComponentLayout
 struct YourComponent: YourComponentType {
@@ -402,7 +402,7 @@ struct YourComponent: YourComponentType {
 ```
 
 In your `AutoEquatable.generated.swift` file (generated in your directory, you may have to drag it into your workspace if it doesn't exist there)
-```
+```swift
 ... other stuff ...
 // MARK: - YourComponent AutoEquatable
 extension YourComponent: Equatable {}
@@ -417,7 +417,7 @@ public func == (lhs: YourComponent, rhs: YourComponent) -> Bool {
 }
 ```
 In your `AutoHashable.generated.swift` file: (generated in your directory, you may have to drag it into your workspace if it doesn't exist there)
-```
+```swift
 ... other stuff ...
 
 // MARK: - YourComponentType AutoHashable
@@ -435,7 +435,7 @@ extension YourComponent: Hashable {
 
 In your `AutoGenerateComponentExtensions.generated.swift` file: (generated in your directory, you may have to drag it into your workspace if it doesn't exist there)
 
-```
+```swift
 public extension ComponentsController {
     
     ... other stuff ...
