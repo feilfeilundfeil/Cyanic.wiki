@@ -6,12 +6,13 @@ code base with Android thereby unifying the business logic in both platforms. We
 screens in our projects.
 
 Cyanic is built on top of the following technologies and libraries:
-* Swift
-* UICollectionView
-* RxSwift
-* MvRx (concept)
-* LayoutKit
-* Sourcery
+* [Swift](https://swift.org)
+* [UICollectionView](https://developer.apple.com/documentation/uikit/uicollectionview)
+* [RxSwift](https://github.com/ReactiveX/RxSwift)
+* [RxDataSources](https://github.com/RxSwiftCommunity/RxDataSources)
+* [MvRx](https://github.com/airbnb/MvRx) (concept)
+* [LayoutKit](http://layoutkit.org)
+* [Sourcery](https://github.com/krzysztofzablocki/Sourcery)
 
 ## Note to the Community
 
@@ -480,4 +481,3 @@ public extension ComponentsController {
 * **AutoEquatableComponent**: specifies that the custom Component will have a generated implementation of Equatable.
 * **AutoHashableComponent**: specifies that the custom Component will have a generated implementation of Hashable.
 * **AutoGenerateComponentExtensions**: specifies that the custom Component will have a generated implementation of a factory method as an extension to `ComponentsController`.
-
