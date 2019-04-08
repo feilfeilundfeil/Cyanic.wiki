@@ -27,7 +27,9 @@ ComponentCell is a relatively simple UICollectionViewCell subclass. It overrides
 
 ## ComponentsController
 
-ComponentsController is the data structure that handles the array logic to display on the ComponentViewController. It manages an array of AnyComponents which is the data source for the UICollectionView. It is also the data structure that is extended by Sourcery to automatically create methods based on custom Components. 
+ComponentsController is the data structure that handles the array logic to display on the ComponentViewController. It manages an array of AnyComponents which is the data source for the UICollectionView. 
+
+If you use our Sourcery templates, it is also the data structure that Sourcery extends to automatically create methods based on custom Components. 
 
 ## ComponentViewController
 
