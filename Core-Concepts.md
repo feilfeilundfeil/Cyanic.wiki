@@ -132,3 +132,32 @@ There are two ways to subscribe to `State` changes:
         }
     )
     ```
+
+## CyanicViewController
+
+CyanicViewController is the base class for UIViewControllers that wish to use the Rx functionality of the framework. We tried to be as flexible as possible and the only method with custom logic is viewDidLoad where we set up the RxSwift functionality for you. The core functionality of CyanicViewController is its `invalidate` method.
+
+This method is called every time any of the CyanicViewController's viewModels change and it's called on the main thread asynchronously.
+
+A very basic example:
+```swift
+class YourVC: CyanicViewController {
+    ... other things ...
+
+    override var viewModels: [AnyViewModel] { // any viewModels here will have their state observed by YourVC.
+        return [
+            yourViewModel.asAnyViewModel,
+            yourOtherViewModel.asAnyViewModel
+        ]
+    }
+
+    override func invalidate() {
+        withState(yourViewModel, yourOtherViewModel) { // Call this method if you want to read the States.
+            ... your logic here for state changes ...
+        }
+    }
+
+}
+```
+
+**NOTE:** invalidate is called once when the CyanicViewController's viewDidLoad is called then after that, on every State change.
