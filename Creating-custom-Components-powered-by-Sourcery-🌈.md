@@ -198,3 +198,13 @@ Here are the annotations we use in our Sourcery templates.
 * AutoGenerateComponentExtension: specifies that the custom Component will have a generated implementation of a factory method as an extension to ComponentsController.
 
 For more examples, please look at our [built in components](https://github.com/feilfeilundfeil/Cyanic/tree/master/Sources/Components)
+
+## Cyanic's Sourcery Templates 🌈
+
+* [AutoEquatableComponent.stencil](https://bitbucket.org/FFUF/ffuf-ios-components/src/master/Templates/AutoEquatableComponent.stencil)
+
+* [AutoHashableComponent.stencil](https://bitbucket.org/FFUF/ffuf-ios-components/src/master/Templates/AutoHashableComponent.stencil)
+
+* [AutoGenerateComponent.stencil](https://bitbucket.org/FFUF/ffuf-ios-components/src/master/Templates/AutoGenerateComponent.stencil)
+
+* [AutoGenerateComponentExtensions.swifttemplate](https://bitbucket.org/FFUF/ffuf-ios-components/src/master/Templates/AutoGenerateComponentExtensions.swifttemplate)
