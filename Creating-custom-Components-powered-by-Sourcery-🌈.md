@@ -1,6 +1,6 @@
 ## Setting up your project for Cyanic
 
-In order to connect your project with the Sourcery dependency of Cyanic, you must first define a two things in your project:
+In order to connect your project with the Sourcery 🌈 dependency of Cyanic, you must first define a two things in your project:
 
 1. Create a directory to serve as the location where the Sourcery generated files are created.
 2. Define a `.sourcery.yml` with the following configuration:
