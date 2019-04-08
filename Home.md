@@ -1,4 +1,4 @@
-# Cyanic: Building reactive screens on a UICollectionView.
+# Cyanic: Reactive, state-driven UI.
 
 Cyanic is an iOS framework created at Feil, Feil, & Feil GmbH (FFUF) in response to a need for state-driven UI. It borrows heavily
 from the concepts of Airbnb's [MvRx](https://github.com/airbnb/MvRx) framework (which our Android developers use) to create a very similar
