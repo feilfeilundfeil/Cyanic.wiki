@@ -152,6 +152,7 @@ class YourVC: CyanicViewController {
     }
 
     override func invalidate() {
+        // This is called in the main thread asynchronously
         withState(yourViewModel, yourOtherViewModel) { // Call this method if you want to read the States.
             ... your logic here for state changes ...
         }
