@@ -178,7 +178,7 @@ public extension ComponentsController {
 }
 ```
 
-With a little bit of set up, you've created the Equatable/Hashable implementations and customized the ComponentsController to use your custom Component! Nice!
+With a little bit of set up, you've created the Equatable/Hashable implementations and customized the ComponentsController to use your custom Component! Nice! 🙌
 
 ## Cyanic-specific Sourcery annotations
 
