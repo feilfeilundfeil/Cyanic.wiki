@@ -8,6 +8,7 @@ screens in our projects.
 Cyanic is built on top of the following technologies and libraries:
 * [Swift](https://swift.org)
 * [UICollectionView](https://developer.apple.com/documentation/uikit/uicollectionview)
+* [UITableView](https://developer.apple.com/documentation/uikit/uitableview)
 * [RxSwift](https://github.com/ReactiveX/RxSwift)
 * [RxDataSources](https://github.com/RxSwiftCommunity/RxDataSources)
 * [MvRx](https://github.com/airbnb/MvRx) (concept)
