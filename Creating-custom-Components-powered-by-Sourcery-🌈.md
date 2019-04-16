@@ -149,7 +149,7 @@ extension CustomSpacingComponent: Hashable {
 ... other stuff ...
 ```
 
-Your ComponentsController+YOUR_PROJECT_NAME.swift should contain:
+Your DataSourceControllers++YOUR_PROJECT_NAME.swift should contain:
 
 ```swift
 public extension ComponentsController {
@@ -171,6 +171,32 @@ public extension ComponentsController {
         guard ComponentStateValidator.hasValidIdentifier(mutableComponent)
             else { fatalError("You must have a unique identifier for this component") }
         self.add(mutableComponent)
+        return mutableComponent
+    }
+
+    ... other stuff ...
+}
+
+public extension SectionController {
+    ... other stuff ...
+
+    /**
+        Generates a CustomSpacingComponent instance and configures its properties with the given closure. You must provide a
+        unique id in the configuration block, otherwise it will force a fatalError.
+        - Parameters:
+            - configuration: The closure that mutates the mutable CustomSpacingComponent.
+            - mutableComponent: The CustomSpacingComponent instance to be mutated/configured.
+        - Returns:
+            CustomSpacingComponent
+    */
+    @discardableResult
+    mutating func customSpacingComponent(configuration: (_ mutableComponent: inout CustomSpacingComponent) -> Void) -> CustomSpacingComponent {
+        var mutableComponent: CustomSpacingComponent = CustomSpacingComponent(id: Constants.invalidID)
+        configuration(&mutableComponent)
+        mutableComponent.width = self.width
+        guard ComponentStateValidator.hasValidIdentifier(mutableComponent)
+            else { fatalError("You must have a unique identifier for this component") }
+        self.sectionComponent = AnyComponent(mutableComponent)
         return mutableComponent
     }
 
