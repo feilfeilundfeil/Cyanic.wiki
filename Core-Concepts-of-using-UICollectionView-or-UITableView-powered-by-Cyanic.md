@@ -48,6 +48,8 @@ TableComponentViewController has two subclasses:
 
 ## SingleSectionComponentViewController
 
+The SingleSectionCollectionComponentViewController/SingleSectionTableComponentViewController are designed to be used where you want to implement a UICollectionView/UITableView with one section.
+
 The two SingleSectionComponentViewController classes have a method called `buildComponents`. Like `invalidate`, this method is called when ViewModel(s) State changes, therefore this method should be overridden and your logic to add Components to the mutable `ComponentsController` argument should reside here. 
 
 This method is executed in a background thread.
@@ -94,7 +96,9 @@ class YourComponentVC: SingleSectionCollectionComponentViewController {
 
 ## MultiSectionComponentViewController
 
-The two MultiSectionTableComponentViewController classes have a method called `buildSections`. Like `invalidate`, this method is called when ViewModel(s) State changes, therefore this method should be overridden and your logic to add Components to the mutable `MultiSectionController` argument should reside here. 
+The MultiSectionCollectionComponentViewController/MultiSectionTableComponentViewController are designed to be used where you want to implement a UICollectionView/UITableView with one or more sections with supplementary/header views.
+
+The two MultiSectionComponentViewController classes have a method called `buildSections`. Like `invalidate`, this method is called when ViewModel(s) State changes, therefore this method should be overridden and your logic to add Components to the mutable `MultiSectionController` argument should reside here. 
 
 This method is executed in a background thread.
 
