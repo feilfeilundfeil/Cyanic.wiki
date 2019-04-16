@@ -1,4 +1,4 @@
-In addition to the concepts of `State` and `ViewModel`, in order to implement a UICollectionView powered by Cyanic, you must understand the following data structures:
+In addition to the concepts of `State` and `ViewModel`, in order to implement a UICollectionView/UITableView powered by Cyanic, you must understand the following data structures:
 
 * Component
 * ComponentLayout
