@@ -21,9 +21,10 @@ ComponentLayout as the Xib or UIView subclass (if you do programmatic views) whe
 
 Please look at [LayoutKit](http://layoutkit.org) for a detailed explanation.
 
-## ComponentCell
+## CollectionComponentCell & TableComponentCell
 
-ComponentCell is a relatively simple UICollectionViewCell subclass. It overrides specific UIKit methods to leverage LayoutKit and makes use of the background thread to size and arrange the subviews created by ComponentLayout. You probably don't need to subclass this.
+CollectionComponentCell & TableComponentCell are relatively simple UICollectionViewCell & UITableViewCell subclasses, respectively. They overrides specific UIKit methods to leverage LayoutKit and makes use of the background thread to size and arrange the subviews created by ComponentLayout. You probably don't need to
+subclass this, just note that it serves as the root UIView.
 
 ## ComponentsController
 
@@ -33,9 +34,21 @@ If you use our Sourcery templates, it is also the data structure that Sourcery e
 
 ## ComponentViewController
 
-ComponentViewController is a subclass of UIViewController implemented with Rx related logic to lay down the foundation of a State-driven UICollectionView/UITableView. 
+**ComponentViewController** is a subclass of UIViewController implemented with Rx related logic to lay down the foundation of a State-driven UICollectionView/UITableView. 
 
-Its two subclasses CollectionComponentViewController and TableComponentViewController both have a main function called `buildComponents` method. Like `invalidate`, it is called when any of its ViewModel(s) State changes. This method should be overridden and your Components should be added to the passed `ComponentsController` instance. The resulting `AnyComponent` array is diffed with the previous `AnyComponent` array via RxDataSources and the adjusted `AnyComponent` array is used as the UICollectionView/UITableView's data source. 
+Its two subclasses **CollectionComponentViewController** and **TableComponentViewController** also laydown the foundation for implementing UICollectionView and UITableView, respectively. 
+
+CollectioComponentViewController has two subclasses:
+* SingleSectionCollectionComponentViewController
+* MultiSectionCollectionComponentViewController
+
+TableComponentViewController has two subclasses:
+* SingleSectionTableComponentViewController
+* MultiSectionTableComponentViewController
+
+## SingleSectionComponentViewController
+
+The two SingleSectionComponentViewController classes have a method called `buildComponents`. Like `invalidate`, this method is called when ViewModel(s) State changes, therefore this method should be overridden and your logic to add Components to the mutable `ComponentsController` argument should reside here. 
 
 This method is executed in a background thread.
 
@@ -74,6 +87,51 @@ class YourComponentVC: SingleSectionCollectionComponentViewController {
                 }
             }
             
+        }
+    }
+}
+```
+
+## MultiSectionComponentViewController
+
+The two MultiSectionTableComponentViewController classes have a method called `buildSections`. Like `invalidate`, this method is called when ViewModel(s) State changes, therefore this method should be overridden and your logic to add Components to the mutable `MultiSectionController` argument should reside here. 
+
+This method is executed in a background thread.
+
+A relatively simple example:
+```swift
+class YourComponentVC: MultiSectionCollectionComponentViewController {
+
+    ... other stuff ...
+    
+    override var viewModels: [AnyViewModel] {
+        return [
+            yourViewModel
+        ]
+    }
+
+    override func buildSections(_ sectionsController: inout MultiSectionController) { 
+        // This is called in a background thread 
+        withState(yourViewModel) { (currentState: YourState) -> Void in
+            sectionsController.sectionController { (sectionController: inout SectionController) -> Void in
+                sectionController.staticTextComponent { (component: inout StaticTextComponent) -> Void in
+                        let id: String = "First Section"
+                        component.id = id
+                        component.insets = UIEdgeInsets(top: 5.0, left: 10.0, bottom: 5.0, right: 5.0)
+                        component.text = Text.unattributed(id)
+                    }
+                )
+                
+                sectionController.buildComponents { (componentsController: inout ComponentsController) -> Void in
+                    for number in 1...3 {
+                        componentsController.staticTextComponent { (component: inout StaticTextComponent) -> Void in
+                            component.id = "Sample \(number)"
+                            component.insets = UIEdgeInsets(top: 5.0, left: 10.0, bottom: 5.0, right: 5.0)
+                            component.text = Text.unattributed("Hello, this is a component in the first Section")
+                        }
+                    }
+                }
+            }   
         }
     }
 }
