@@ -31,9 +31,9 @@ ComponentsController is the data structure that handles the array logic to displ
 
 If you use our Sourcery templates, it is also the data structure that Sourcery extends to automatically create methods based on custom Components. 
 
-## ComponentViewController
+## CollectionComponentViewController / TableComponentViewController
 
-ComponentViewController is a subclass of CyanicViewController. The main function of ComponentViewController is its `buildComponents` method. Like `invalidate`, it is called when any of its viewModel(s) state changes. This method should be overridden and your Components should be added to the passed `ComponentsController` instance. The resulting `AnyComponent` array is diffed with the previous `AnyComponent` array via RxDataSources and the adjusted `AnyComponent` array is used as the UICollectionView's data source. 
+CollectionComponentViewController/TableComponentViewController is a subclass of UIViewController with Rx related logic to create a State-driven UICollectionView/UITableView. The main function of a ComponentViewController is its `buildComponents` method. Like `invalidate`, it is called when any of its ViewModel(s) State changes. This method should be overridden and your Components should be added to the passed `ComponentsController` instance. The resulting `AnyComponent` array is diffed with the previous `AnyComponent` array via RxDataSources and the adjusted `AnyComponent` array is used as the UICollectionView's data source. 
 
 This method is executed in a background thread.
 
