@@ -31,15 +31,17 @@ ComponentsController is the data structure that handles the array logic to displ
 
 If you use our Sourcery templates, it is also the data structure that Sourcery extends to automatically create methods based on custom Components. 
 
-## CollectionComponentViewController / TableComponentViewController
+## ComponentViewController
 
-CollectionComponentViewController/TableComponentViewController is a subclass of UIViewController with Rx related logic to create a State-driven UICollectionView/UITableView. The main function of a ComponentViewController is its `buildComponents` method. Like `invalidate`, it is called when any of its ViewModel(s) State changes. This method should be overridden and your Components should be added to the passed `ComponentsController` instance. The resulting `AnyComponent` array is diffed with the previous `AnyComponent` array via RxDataSources and the adjusted `AnyComponent` array is used as the UICollectionView's data source. 
+ComponentViewController is a subclass of UIViewController implemented with Rx related logic to lay down the foundation of a State-driven UICollectionView/UITableView. 
+
+Its two subclasses CollectionComponentViewController and TableComponentViewController both have a main function called `buildComponents` method. Like `invalidate`, it is called when any of its ViewModel(s) State changes. This method should be overridden and your Components should be added to the passed `ComponentsController` instance. The resulting `AnyComponent` array is diffed with the previous `AnyComponent` array via RxDataSources and the adjusted `AnyComponent` array is used as the UICollectionView/UITableView's data source. 
 
 This method is executed in a background thread.
 
 A relatively simple example:
 ```swift
-class YourComponentVC: ComponentViewController {
+class YourComponentVC: SingleSectionCollectionComponentViewController {
 
     ... other stuff ...
     
