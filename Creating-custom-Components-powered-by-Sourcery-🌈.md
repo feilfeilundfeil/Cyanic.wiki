@@ -87,7 +87,7 @@ CustomSpacingComponent should have the following changes:
 // sourcery: AutoGenerateComponent,AutoGenerateComponentExtension
 // sourcery: ComponentLayout = CustomSpacingComponentLayout
 struct CustomSpacingComponent: CustomSpacingComponentType {
-/ sourcery:inline:auto:CustomSpacingComponent.AutoGenerateComponent
+// sourcery:inline:auto:CustomSpacingComponent.AutoGenerateComponent
     /**
      Work around Initializer because memberwise initializers are all or nothing
      - Parameters:
