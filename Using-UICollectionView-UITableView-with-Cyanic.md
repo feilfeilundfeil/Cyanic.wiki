@@ -7,7 +7,7 @@ In addition to the concepts of `State` and `ViewModel`, in order to implement a 
 
 ## Component
 
-`Component` is a UI data model. It should contain relevant information necessary to render your screen. Things like `backgroundColor`, `text`, `font`, `insets`, etc are defined here. `Component` should hold information that the `ComponentLayout` will need to create the necessary UIViews
+`Component` is a UI data model. It should contain relevant information necessary to render your screen. Properties like `backgroundColor`, `text`, `font`, `insets`, etc are defined here. `Component` should hold information that the `ComponentLayout` will need to create the necessary UIViews
 
 Some requirements when creating custom Component(s):
 
@@ -40,7 +40,7 @@ As iOS developers, you know that UICollectionView/UITableView are essentially bu
 ### SectionController
 `SectionController` is a struct that builds on top of `ComponentsController`. It manages two things:
 
-* The Component that represents the supplementary view (in UICollectionViews) or the header (in UITableView)
+* The `Component` that represents the supplementary view (in UICollectionViews) or the header (in UITableView)
 * One `ComponentsController` which manages the Array of objects that will be displayed as the items/rows in the
 section the `SectionController` represents.
 
@@ -49,19 +49,19 @@ section the `SectionController` represents.
 ### MultiSectionController
 `MultiSectionController` is a struct that manages multiple `SectionControllers`. It essentially functions the data source for UICollectionViews/UITableViews that contain multiple sections AND display supplementary views or headers in each section.
 
-If you annotate your custom Components with the proper annotations as defined in the [tutorial](https://github.com/feilfeilundfeil/Cyanic/wiki/Creating-custom-Components-powered-by-Sourcery-🌈), Sourcery will generate extensions for `ComponentsController` and `SectionController` that allow them to create your custom Components.
+If you annotate your custom `Components` with the proper annotations as defined in the [tutorial](https://github.com/feilfeilundfeil/Cyanic/wiki/Creating-custom-Components-powered-by-Sourcery-🌈), Sourcery will generate extensions for `ComponentsController` and `SectionController` that allow them to create your custom `Components`.
 
 ## ComponentViewController
 
-**ComponentViewController** is a subclass of UIViewController implemented with Rx related logic to lay down the foundation of a State-driven UICollectionView/UITableView. 
+`ComponentViewController` is a subclass of UIViewController implemented with Rx related logic to lay down the foundation of a State-driven UICollectionView/UITableView. 
 
-Its two subclasses **CollectionComponentViewController** and **TableComponentViewController** builds on the foundation created by ComponentViewController by conforming to UICollectionViewDelegate/UITableViewDelegate, respectively and implementing functions that are deemed common for the subclasses. 
+Its two subclasses `CollectionComponentViewController` and `TableComponentViewController` build on the foundation created by `ComponentViewController` by conforming to UICollectionViewDelegate/UITableViewDelegate, respectively and implementing functions that are deemed common for the subclasses. 
 
-CollectioComponentViewController has two subclasses:
+`CollectioComponentViewController` has two subclasses:
 * SingleSectionCollectionComponentViewController
 * MultiSectionCollectionComponentViewController
 
-TableComponentViewController has two subclasses:
+`TableComponentViewController` has two subclasses:
 * SingleSectionTableComponentViewController
 * MultiSectionTableComponentViewController
 
@@ -69,7 +69,7 @@ TableComponentViewController has two subclasses:
 
 The SingleSectionComponentViewController subclasses are designed to be used where you want to implement a UICollectionView/UITableView with one section.
 
-Both classes have a method called `buildComponents`. Like `invalidate`, this method is called when ViewModel(s) State changes, therefore this method should be overridden and your logic to add Components to the mutable `ComponentsController` argument should reside here. 
+Both classes have a method called `buildComponents`. Like `invalidate`, this method is called when any of the `ViewModels` in the `viewModels` array has a change in their `State`, therefore this method should be overridden with your logic to add Components to the mutable `ComponentsController` argument. 
 
 This method is executed in a background thread.
 
@@ -115,9 +115,9 @@ class YourComponentVC: SingleSectionCollectionComponentViewController {
 
 ## MultiSectionComponentViewController
 
-The MultiSectionCollectionComponentViewController/MultiSectionTableComponentViewController are designed to be used where you want to implement a UICollectionView/UITableView with one or more sections with supplementary/header views.
+The MultiSectionComponentViewController subclasses are designed to be used where you want to implement a UICollectionView/UITableView with one or more sections with supplementary/header views.
 
-The two MultiSectionComponentViewController classes have a method called `buildSections`. Like `invalidate`, this method is called when ViewModel(s) State changes, therefore this method should be overridden and your logic to add Components to the mutable `MultiSectionController` argument should reside here. 
+Both classes have a method called `buildSections`. Like `invalidate`, this method is called when any of the `ViewModels` in the `viewModels` array has a change in their `State`, therefore this method should be overridden with your logic to add Components to the mutable `MultiSectionController` argument. 
 
 This method is executed in a background thread.
 
