@@ -11,7 +11,7 @@ Cyanic is built on top of the following technologies and libraries:
 * [UITableView](https://developer.apple.com/documentation/uikit/uitableview)
 * [RxSwift](https://github.com/ReactiveX/RxSwift)
 * [RxDataSources](https://github.com/RxSwiftCommunity/RxDataSources)
-* [MvRx](https://github.com/airbnb/MvRx) (concept)
+* [Epoxy](https://github.com/airbnb/Epoxy) and [MvRx](https://github.com/airbnb/MvRx) (concept)
 * [LayoutKit](http://layoutkit.org)
 * [Sourcery](https://github.com/krzysztofzablocki/Sourcery)
 
