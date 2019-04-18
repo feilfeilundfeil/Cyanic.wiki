@@ -159,3 +159,6 @@ class YourComponentVC: MultiSectionCollectionComponentViewController {
     }
 }
 ```
+
+# Class hierarchy of ComponentViewController
+![ComponentViewController Class Hierarchy](https://github.com/feilfeilundfeil/Cyanic/blob/master/ComponentViewController-Class-Hierarchy.png)
