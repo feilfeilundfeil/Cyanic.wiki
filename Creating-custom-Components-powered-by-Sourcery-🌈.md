@@ -27,7 +27,7 @@ When creating a custom Component, we use the following procedure:
 
 ## A detailed example
 
-The `Component` annotation is the name of the `struct` that will adopt this protocol. Used by Sourcery.
+The `Component` annotation is the name of the struct that will adopt this protocol. Used by Sourcery.
 
 The `AutoEquatableComponent` and `AutoHashableComponent` annotations will tell Sourcery to generate the Equatable and Hashable implementations for CustomSpacingComponent
 
@@ -44,11 +44,11 @@ protocol CustomSpacingComponentType: Component {
 }
 ```
 
-The `AutoGenerateComponent` annotation tells Sourcery to generate the properties of this `struct` inline.
+The `AutoGenerateComponent` annotation tells Sourcery to generate the properties of this struct inline.
 
-The `AutoGenerateComponentExtension` annotation tells Sourcery to generate a factory method on `ComponentsController` that returns this `struct`
+The `AutoGenerateComponentExtension` annotation tells Sourcery to generate a factory method on `ComponentsController` that returns this struct
 
-The `ComponentLayout` annotation tells Sourcery what the name of the Component's ComponentLayout is.
+The `ComponentLayout` annotation tells Sourcery what the name of the `Component`'s `ComponentLayout` is.
 ```swift
 // sourcery: AutoGenerateComponent,AutoGenerateComponentExtension
 // sourcery: ComponentLayout = CustomSpacingComponentLayout
@@ -210,18 +210,18 @@ With a little bit of set up, you've created the Equatable/Hashable implementatio
 
 Here are the annotations we use in our Sourcery templates.
 
-* isExcluded: will be excluded out of the auto generation of properties from the AutoGenerateComponent template.
-* defaultValue: specifies the defaultValue of the property for code generation via the AutoGenerateComponent template.
-* isWeak: specifies that the property will be labeled weak for code generation via the AutoGenerateComponent template.
-* isLazy: specifies that the property will be labeled lazy for code generation via the AutoGenerateComponent template.
-* isLayout: specifies that the property is the ComponentLayout for code generation via the AutoGenerateComponent template.
-* Component: specifies the type name of the Component whose properties will be Equatable and Hashable via the AutoEquatableComponent and AutoHashableComponent template.
-* ComponentLayout: specifies the type name of the ComponentLayout that will be used by the Component
-* RequiredVariables: specifies that the Component has additional required variables that must be mutabled to be considered valid. Used by the AutoGenerateComponentExtensions swifttemplate.
-* AutoGenerateComponent: specifies that the custom Component will have generated properties via its custom ComponentType protocol
-* AutoEquatableComponent: specifies that the custom Component will have a generated implementation of Equatable.
-* AutoHashableComponent: specifies that the custom Component will have a generated implementation of Hashable.
-* AutoGenerateComponentExtension: specifies that the custom Component will have a generated implementation of a factory method as an extension to ComponentsController.
+* **isExcluded**: will be excluded out of the auto generation of properties from the AutoGenerateComponent template.
+* **defaultValue**: specifies the defaultValue of the property for code generation via the AutoGenerateComponent template.
+* **isWeak**: specifies that the property will be labeled weak for code generation via the AutoGenerateComponent template.
+* **isLazy**: specifies that the property will be labeled lazy for code generation via the AutoGenerateComponent template.
+* **isLayout**: specifies that the property is the ComponentLayout for code generation via the AutoGenerateComponent template.
+* **Component**: specifies the type name of the Component whose properties will be Equatable and Hashable via the AutoEquatableComponent and AutoHashableComponent template.
+* **ComponentLayout**: specifies the type name of the ComponentLayout that will be used by the Component
+* **RequiredVariables**: specifies that the Component has additional required variables that must be mutabled to be considered valid. Used by the AutoGenerateComponentExtensions swifttemplate.
+* **AutoGenerateComponent**: specifies that the custom Component will have generated properties via its custom ComponentType protocol
+* **AutoEquatableComponent**: specifies that the custom Component will have a generated implementation of Equatable.
+* **AutoHashableComponent**: specifies that the custom Component will have a generated implementation of Hashable.
+* **AutoGenerateComponentExtension**: specifies that the custom Component will have a generated implementation of a factory method as an extension to ComponentsController.
 
 For more examples, please look at our [built in components](https://github.com/feilfeilundfeil/Cyanic/tree/master/Sources/Components)
 
