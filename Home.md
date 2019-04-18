@@ -20,5 +20,13 @@ Cyanic is built on top of the following technologies and libraries:
 Cyanic was heavily inspired by MvRx therefore, it borrows heavily from its API and overall concept. Feil, Feil, & Feil GmbH created Cyanic with the goal of improving quality of life for our iOS team. This framework allows our iOS team to have a similar code base as our Android team (who use MvRx).
 
 # [Core Concepts](https://github.com/feilfeilundfeil/Cyanic/wiki/Core-Concepts)
+
+In-depth explanation of the important aspects of Cyanic.
+
 # [Using UICollectionView/UITableView with Cyanic](https://github.com/feilfeilundfeil/Cyanic/wiki/Using-UICollectionView-UITableView-with-Cyanic)
+
+In-depth explanation of the core concepts of using the UICollectionView/UITableView implementations in Cyanic
+
 # [Creating custom Components powered by Sourcery 🌈](https://github.com/feilfeilundfeil/Cyanic/wiki/Creating-custom-Components-powered-by-Sourcery-🌈)
+
+A short tutorial on how to leverage Sourcery to automatically create the boilerplate code needed for custom Component integration with Cyanic 
