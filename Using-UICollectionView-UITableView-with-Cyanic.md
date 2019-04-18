@@ -1,42 +1,61 @@
-In addition to the concepts of `State` and `ViewModel`, in order to implement a UICollectionView / UITableView powered by Cyanic, you must understand the following data structures:
+In addition to the concepts of `State` and `ViewModel`, in order to implement a `UICollectionView`/`UITableView` powered by Cyanic, you must understand the following data structures:
 
-* Component
-* ComponentLayout
-* ComponentCell
-* ComponentViewController
+* `Component`
+* `ComponentLayout`
+* `ComponentCell`
+* `ComponentViewController`
 
 ## Component
 
-Component is a UI data model. It should contain relevant information necessary to render your screen. Things like `backgroundColor`, `text`, `font`, `insets`, etc are defined here. Component should hold information that the ComponentLayout will need to create the necessary UIViews
+`Component` is a UI data model. It should contain relevant information necessary to render your screen. Things like `backgroundColor`, `text`, `font`, `insets`, etc are defined here. `Component` should hold information that the `ComponentLayout` will need to create the necessary UIViews
 
-Some requirements when creating custom Components:
+Some requirements when creating custom Component(s):
 
 * Must have a unique id.
-* Must be Hashable (RxDataSources uses Component(s) to determine what to diff). The Component protocol already conforms to Hashable.
+* Must be `Hashable` (RxDataSources uses Component(s) to determine what to diff). The `Component` protocol already conforms to `Hashable`.
 
 ## ComponentLayout
 
-ComponentLayout functions as the blueprint of the content you wish to display and in what manner. It leverages LayoutKit to define the size, location and characteristics of the subviews its Component represents. Think of 
-ComponentLayout as the Xib or UIView subclass (if you do programmatic views) where you define your subviews.
+`ComponentLayout` functions as the blueprint of the content you wish to display and in what manner. It leverages LayoutKit to define the size, location and characteristics of the subviews its `Component` represents. Think of 
+`ComponentLayout` as the Xib or UIView subclass (if you do programmatic views) where you define your subviews.
 
 Please look at [LayoutKit](http://layoutkit.org) for a detailed explanation.
 
 ## CollectionComponentCell & TableComponentCell
 
-CollectionComponentCell & TableComponentCell are relatively simple UICollectionViewCell & UITableViewCell subclasses, respectively. They overrides specific UIKit methods to leverage LayoutKit and makes use of the background thread to size and arrange the subviews created by ComponentLayout. You probably don't need to
+`CollectionComponentCell` & `TableComponentCell` are relatively simple `UICollectionViewCell` & `UITableViewCell` subclasses, respectively. They overrides specific UIKit methods to leverage LayoutKit and makes use of the background thread to size and arrange the subviews created by `ComponentLayout`. You probably don't need to
 subclass this, just note that it serves as the root UIView.
 
-## ComponentsController
+## ComponentsController, SectionController & MultiSectionController
 
-ComponentsController is the data structure that handles the array logic to display on the ComponentViewController. It manages an array of AnyComponents which is the data source for the UICollectionView. 
+As iOS developers, you know that UICollectionView/UITableView are essentially built on top of some sort of Array of objects. The following structs are abstractions over the Array you're building for UICollectionViews/UITableViews.
 
-If you use our Sourcery templates, it is also the data structure that Sourcery extends to automatically create methods based on custom Components. 
+* [ComponentsController](https://github.com/feilfeilundfeil/Cyanic/blob/master/Sources/Utilities/ComponentsController.swift)
+* [SectionController](https://github.com/feilfeilundfeil/Cyanic/blob/master/Sources/Utilities/SectionController.swift)
+* [MultiSectionController](https://github.com/feilfeilundfeil/Cyanic/blob/master/Sources/Utilities/MultiSectionController.swift)
+
+### ComponentsController
+`ComponentsController` is struct that manages the Array of objects that are displayed on UICollectionView/UITableView as items/rows. `ComponentsController` essentially functions as the data source for a section in a UICollectionView/UITableView.
+
+### SectionController
+`SectionController` is a struct that builds on top of `ComponentsController`. It manages two things:
+
+* The Component that represents the supplementary view (in UICollectionViews) or the header (in UITableView)
+* One `ComponentsController` which manages the Array of objects that will be displayed as the items/rows in the
+section the `SectionController` represents.
+
+`SectionController` essentially functions as the data source for a section in a UICollectionView/UITableView that displays a supplementary view (in a UICollectionView) or header (in a UITableView)
+
+### MultiSectionController
+`MultiSectionController` is a struct that manages multiple `SectionControllers`. It essentially functions the data source for UICollectionViews/UITableViews that contain multiple sections AND display supplementary views or headers in each section.
+
+If you annotate your custom Components with the proper annotations as defined in the [tutorial](https://github.com/feilfeilundfeil/Cyanic/wiki/Creating-custom-Components-powered-by-Sourcery-🌈), Sourcery will generate extensions for `ComponentsController` and `SectionController` that allow them to create your custom Components.
 
 ## ComponentViewController
 
 **ComponentViewController** is a subclass of UIViewController implemented with Rx related logic to lay down the foundation of a State-driven UICollectionView/UITableView. 
 
-Its two subclasses **CollectionComponentViewController** and **TableComponentViewController** also laydown the foundation for implementing UICollectionView and UITableView, respectively. 
+Its two subclasses **CollectionComponentViewController** and **TableComponentViewController** builds on the foundation created by ComponentViewController by conforming to UICollectionViewDelegate/UITableViewDelegate, respectively and implementing functions that are deemed common for the subclasses. 
 
 CollectioComponentViewController has two subclasses:
 * SingleSectionCollectionComponentViewController
@@ -46,11 +65,11 @@ TableComponentViewController has two subclasses:
 * SingleSectionTableComponentViewController
 * MultiSectionTableComponentViewController
 
-## SingleSectionComponentViewController
+## SingleSectionComponentViewControllers
 
-The SingleSectionCollectionComponentViewController/SingleSectionTableComponentViewController are designed to be used where you want to implement a UICollectionView/UITableView with one section.
+The SingleSectionComponentViewController subclasses are designed to be used where you want to implement a UICollectionView/UITableView with one section.
 
-The two SingleSectionComponentViewController classes have a method called `buildComponents`. Like `invalidate`, this method is called when ViewModel(s) State changes, therefore this method should be overridden and your logic to add Components to the mutable `ComponentsController` argument should reside here. 
+Both classes have a method called `buildComponents`. Like `invalidate`, this method is called when ViewModel(s) State changes, therefore this method should be overridden and your logic to add Components to the mutable `ComponentsController` argument should reside here. 
 
 This method is executed in a background thread.
 
