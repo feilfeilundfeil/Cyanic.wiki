@@ -4,11 +4,69 @@
 
 `State` is initialized with the ViewModel, in fact, the initializer for a ViewModel is `init(initialState:)`
 
+### What is State?
+
+State should represent the current screen, for example: 
+
+**Scenario**
+
+You have a login screen where you do some validation on the username and password
+
+Your State object could look something like:
+
+```swift
+struct LoginState: State {
+    
+    /**
+     This static property represents some sort of initial state. For example, in this context, when a 
+     user navigates to the login screen, both username and password are initially blank.
+    */
+    static var `default`: LoginState {
+        return LoginState(username: "", password: "")
+    }
+    
+    /**
+     The string the user enters in the username textfield.
+    */
+    var username: String
+
+    /**
+     The string the user enters in the password textfield.
+    */
+    var password: String
+}
+```
+
+
 ## ViewModel 
 
-We understand that `ViewModel` in iOS is so generic, that it can mean a lot of things. But in Cyanic, `ViewModel` functions like a business logic controller. We decided to keep the name `ViewModel` so communication with our Android team is easier.
+We understand that `ViewModel` in iOS is so generic, that it can mean a lot of things. But in Cyanic, `ViewModel` functions like a **business logic controller**. We decided to keep the name `ViewModel` so communication with our Android team is easier.
 
-It executes/delegates business logic related to its screen and mutates its `State` accordingly.
+### What is a ViewModel?
+
+A ViewModel is an object that manages the State object. It should contain methods that mutate its state according to the context of the screen that State represents.
+
+For example, expanding on the login screen example, your ViewModel could look something like this:
+
+```swift
+class LoginViewModel: ViewModel<LoginState> {
+    
+    /**
+     This will change the username property of the LoginState instance owned by this ViewModel
+    */
+    func setUsername(_ text: String) {
+        self.setState { $0.username = text }
+    }
+
+    /**
+     This will change the password property of the LoginState instance owned by this ViewModel
+    */
+    func setPassword(_ text: String) {
+        self.setState { $0.password = text }
+    }
+}
+
+```
 
 ### Accessing State
 
@@ -18,7 +76,7 @@ There are two ways to access a ViewModel's `State`:
   
   A ViewModel's state can be accessed via its `withState` method:
   ```swift
-  yourViewModel.withState { (state: YourState) -> Void in
+  loginViewModel.withState { (state: LoginState) -> Void in
       ... your logic here ...
   }
   ```
@@ -27,21 +85,21 @@ There are two ways to access a ViewModel's `State`:
 
   For example:
   ```swift
-  // state.foo == "Hi"
+  // state.username == "Cyanic"
 
-  yourViewModel.withState { (state: YourState) -> Void in
-      print(state.foo) 
+  loginViewModel.withState { (state: LoginState) -> Void in
+      print(state.username) 
   }
 
-  yourViewModel.setState { (state: inout YourState) -> Void in
-      state.foo = "Hello, World!"
+  loginViewModel.setState { (state: inout LoginState) -> Void in
+      state.username = "Blue"
   }
 
-  yourViewModel.withState { (state: YourState) -> Void in
-      print(state.foo)
+  loginViewModel.withState { (state: LoginState) -> Void in
+      print(state.username)
   }
-  // "Hello, World!"
-  // "Hello, World!"
+  // "Blue"
+  // "Blue"
   ```
 * Global method `withState`
   * Executed in the current thread synchronously
