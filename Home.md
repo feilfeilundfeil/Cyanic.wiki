@@ -23,7 +23,7 @@ Cyanic was heavily inspired by MvRx therefore, it borrows heavily from its API a
 
 In-depth explanation of the important aspects of Cyanic.
 
-# [Using UICollectionView/UITableView with Cyanic](https://github.com/feilfeilundfeil/Cyanic/wiki/Using-UICollectionView-UITableView-with-Cyanic)
+# [Using UICollectionView/UITableView with Cyanic](https://github.com/feilfeilundfeil/Cyanic/wiki/Using-UICollectionView-and-UITableView-with-Cyanic)
 
 In-depth explanation of the core concepts of using the UICollectionView/UITableView implementations in Cyanic
 
