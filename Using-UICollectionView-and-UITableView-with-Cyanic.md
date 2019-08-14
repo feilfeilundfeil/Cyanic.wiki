@@ -11,7 +11,7 @@ In addition to the concepts of `State` and `ViewModel`, in order to implement a 
 
 Some requirements when creating custom Component(s):
 
-* Must have a unique id.
+* Must have a unique id. (Different Component types may share the same id)
 * Must be `Hashable` (RxDataSources uses Component(s) to determine what to diff). The `Component` protocol already conforms to `Hashable`.
 
 ## ComponentLayout
