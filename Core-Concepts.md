@@ -202,7 +202,7 @@ It contains the following cases:
 
 ## Threading in Cyanic
 
-Cyanic aims to make multithreading as easy to work with as possible and removes a lot of non UIKit logic away from the main thread as much as possible and executes work in a background thread. With that said, using Cyanic has a few caveats:
+Cyanic aims to make multithreading as easy to work with as possible and removes a lot of non UIKit logic away from the main thread as much as possible and executes work in a background thread. Accessing and mutating the ViewModel's state is thread safe. With that said, using Cyanic has a few caveats:
 
 ### Accessing State
 
