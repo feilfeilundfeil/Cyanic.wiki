@@ -137,7 +137,7 @@ class YourComponentVC: MultiSectionCollectionComponentViewController {
         // This is called in a background thread 
         withState(yourViewModel) { (currentState: YourState) -> Void in
             sectionsController.sectionController { (sectionController: inout SectionController) -> Void in
-                sectionController.staticTextComponent { (component: inout StaticTextComponent) -> Void in
+                sectionController.staticTextComponent(for: .header) { (component: inout StaticTextComponent) -> Void in
                         let id: String = "First Section"
                         component.id = id
                         component.insets = UIEdgeInsets(top: 5.0, left: 10.0, bottom: 5.0, right: 5.0)
