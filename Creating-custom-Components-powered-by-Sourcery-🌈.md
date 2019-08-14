@@ -1,22 +1,21 @@
 ## Setting up your project for Cyanic
 
-In order to connect your project with the Sourcery 🌈 dependency of Cyanic, you must first define a two things in your project:
-
-1. Create a directory to serve as the location where the Sourcery generated files are created.
-2. Define a `.sourcery.yml` with the following configuration:
+In order to connect your project with the Sourcery 🌈 dependency of Cyanic, you must first create a .sourcery.yml file and add the following configuration:
    ```yml
    sources:
      - Pods/Cyanic/Sources/Protocols
    templates:
      - Pods/Cyanic/Templates
    output:
-     PATH/TO/YOUR_DIRECTORY
+     path: PATH/TO/YOUR_OUTPUT_DIRECTORY
+     link: PATH/TO/YOUR_XCODEPROJ
+     target: NAME_OF_YOUR_TARGET
+     group: NAME_THE_GROUP_WHERE_YOU_WANT_YOUR_GENERATED_FILES
    args:
      "project": "YOUR_PROJECT_NAME"
    ```
 
-With this configuration, you will now have access to Cyanic's predefined templates and defined annotations in the framework. Whenever you run `$PODS_ROOT/Sourcery/bin/sourcery`, your directory will generate/regenerate files.
-
+With this configuration, you will now have access to Cyanic's predefined templates and defined annotations in the framework. Whenever you run `$PODS_ROOT/Sourcery/bin/sourcery`, the created directory will contain the generated files.
 ## Creating Custom Components
 
 When creating a custom Component, we use the following procedure:
