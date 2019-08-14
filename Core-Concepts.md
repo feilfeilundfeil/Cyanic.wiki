@@ -6,7 +6,7 @@
 
 Lets say you have a login screen where you do some validation on the username and password.
 
-Your LoginState object could look something like:
+Your LoginState definition could look something like:
 
 ```swift
 struct LoginState: State {
@@ -31,12 +31,13 @@ struct LoginState: State {
 }
 ```
 
+The static var `default` defines a default instance of the LoginState. Typically used as the initial value of State.
 
 ## ViewModel 
 
-A ViewModel is an object that manages the State object. It should contain methods that mutate its State in response to events such as a networking request or user input.
+A ViewModel is an object that manages a single State object. It should contain methods that mutate its State in response to events such as a networking request or user input.
 
-For example, expanding on the login screen example, your ViewModel could look something like this:
+Expanding on the login screen example, your ViewModel could look something like this:
 
 ```swift
 class LoginViewModel: ViewModel<LoginState> {
