@@ -145,6 +145,7 @@ There are two ways to subscribe to `State` changes:
     // Verbose
     yourViewModel.selectSubscribe(
         to: \YourState.foo, 
+        postInitialValue: false,
         onNewValue: { (foo: String) -> Void in 
             ... your logic here ...
         }
@@ -154,6 +155,7 @@ There are two ways to subscribe to `State` changes:
     yourViewModel.selectSubscribe(
         keyPath1: \YourState.foo,
         keyPath2: \YourState.bar,
+        postInitialValue: false,
         onNewValue: { // will be called if both properties / either property change
             ... your logic here ...
         }
@@ -164,6 +166,7 @@ There are two ways to subscribe to `State` changes:
         keyPath1: \YourState.foo,
         keyPath2: \YourState.bar,
         keyPath3: \YourState.baz,
+        postInitialValue: false,
         onNewValue: { // will be called if any of the properties change
             ... your logic here ...
         }
@@ -172,6 +175,7 @@ There are two ways to subscribe to `State` changes:
     // Subscribing to an Async property
     yourViewModel.asyncSubscribe(
         to: \YourState.asyncProperty,
+        postInitialValue: false,
         onSuccess: {
             ... your logic here if successful ...
         },
