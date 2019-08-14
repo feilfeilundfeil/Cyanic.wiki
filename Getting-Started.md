@@ -23,16 +23,16 @@ To access the code generation functionality of Cyanic. Create a `.sourcery.yml` 
 
 ```
 sources:
-    - path/to/your/components
-    - Pods/Cyanic/Sources/Protocols
+  - Pods/Cyanic/Sources/Protocols
 templates:
-    - Pods/Cyanic/Templates
+  - Pods/Cyanic/Templates
 output:
-    CyanicExample/Sourcery
-disableCache:
-    true
+  path: PATH/TO/YOUR_OUTPUT_DIRECTORY
+  link: PATH/TO/YOUR_XCODEPROJ
+  target: NAME_OF_YOUR_TARGET
+  group: NAME_THE_GROUP_WHERE_YOU_WANT_YOUR_GENERATED_FILES
 args:
-    "project": YOUR_PROJECT_NAME
+  "project": "YOUR_PROJECT_NAME"
 ```
 
 This will allow Sourcery to figure out which files to read when you run `path/to/your/Pods/Sourcery/bin/sourcery`
