@@ -1,18 +1,12 @@
 ## State
 
-`State` is a protocol that should only be adopted by `struct` data structures to enforce value semantics and to make mutations explicit. The `ViewModel` is a generic class based on the `State` it is managing. **Only the ViewModel can mutate** the `State` it is managing.
+`State` objects are data structures that represent the screen therefore it should contain properties that are related to the screen's content. In order to enforce value semantics and to make mutations explicit, we recommend that only `struct` entities adopt the `State` protocol. 
 
-`State` is initialized with the ViewModel, in fact, the initializer for a ViewModel is `init(initialState:)`
+### Example
 
-### What is State?
+Lets say you have a login screen where you do some validation on the username and password.
 
-State should represent the current screen, for example: 
-
-**Scenario**
-
-You have a login screen where you do some validation on the username and password
-
-Your State object could look something like:
+Your LoginState object could look something like:
 
 ```swift
 struct LoginState: State {
@@ -40,11 +34,7 @@ struct LoginState: State {
 
 ## ViewModel 
 
-We understand that `ViewModel` in iOS is so generic, that it can mean a lot of things. But in Cyanic, `ViewModel` functions like a **business logic controller**. We decided to keep the name `ViewModel` so communication with our Android team is easier.
-
-### What is a ViewModel?
-
-A ViewModel is an object that manages the State object. It should contain methods that mutate its state according to the context of the screen that State represents.
+A ViewModel is an object that manages the State object. It should contain methods that mutate its State in response to events such as a networking request or user input.
 
 For example, expanding on the login screen example, your ViewModel could look something like this:
 
