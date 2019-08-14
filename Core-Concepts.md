@@ -61,7 +61,7 @@ class LoginViewModel: ViewModel<LoginState> {
 ### Accessing State
 
 There are two ways to access a ViewModel's `State`:
-* ViewModel's `withState` method (will be described in detail in the ViewModel section)
+* ViewModel's `withState` method
   * Executed in a background thread
   
   A ViewModel's state can be accessed via its `withState` method:
