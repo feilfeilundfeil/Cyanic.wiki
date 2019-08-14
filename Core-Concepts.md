@@ -206,15 +206,13 @@ Cyanic aims to make multithreading as easy to work with as possible and removes 
 
 ### Accessing State
 
-The following code:
-
 ```swift
 withState(of: viewModel) { (state: LoginState) -> Void in
     ... your logic here ...
 }
 ```
 
-accesses the State object in a syncrhronous manner and in the current thread. The State object accessed this way is immutable and will not change within the closure. But other `withState(of: viewModel)` may have different State objects if the State was changed.
+The global `withState(of:)` method accesses the State object in a synchronous manner and in the current thread. The State object accessed this way is immutable and will not change within the closure. But other `withState(of:)` calls may have different State objects if the State was changed.
 
 ```swift
 viewModel.withState { (state: LoginState) -> Void in
@@ -222,7 +220,7 @@ viewModel.withState { (state: LoginState) -> Void in
 }
 ```
 
-will execute after all pending `setState` closures are resolved, which means the State will be the latest version at that point in the logic. 
+The ViewModel's `withState` method will execute after all pending `setState` closures are resolved, which means the State will be the latest version at that point in the logic. 
 
 ### Mutating State
 
@@ -232,7 +230,9 @@ viewModel.setState { (state: inout LoginState) -> Void in
 }
 ```
 
-When you call `setState` the closure is passed to a background queue. It is not executed synchronously and there may be other State changes which are resolved as well. Your setState must be a pure function meaning when run multiple times it should yield the same result.
+When you call `setState` the closure is passed to a background queue where it is resolved with other `setState` closures. After resolving all `setState` closures, a new State value is emitted if the State changed.
+
+Your setState must be a pure function meaning when run multiple times it should yield the same result.
 
 When the isDebugMode is enabled, setState will run the closure twice to make sure it the State objects are the same.
 
