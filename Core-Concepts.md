@@ -1,6 +1,6 @@
 ## State
 
-`State` objects are data structures that represent the screen therefore it should contain properties that are related to the screen's content. In order to enforce value semantics and to make mutations explicit, we recommend that only `struct` entities adopt the `State` protocol. 
+`State` objects represent the state of the screen, therefore it should contain properties that are related to the screen's content. In order to enforce value semantics and to make mutations explicit, we recommend that only `struct` entities adopt the `State` protocol. 
 
 ### Example
 
@@ -33,6 +33,10 @@ struct LoginState: State {
 
 The static var `default` defines a default instance of the LoginState. Typically used as the initial value of State.
 
+Properties of the State object must conform to Hashable.
+
+
+
 ## ViewModel 
 
 A ViewModel is an object that manages a single State object. It should contain methods that mutate its State in response to events such as a networking request or user input.
@@ -63,8 +67,6 @@ class LoginViewModel: ViewModel<LoginState> {
 
 There are two ways to access a ViewModel's `State`:
 * ViewModel's `withState` method
-  * Executed in a background thread
-  
   A ViewModel's state can be accessed via its `withState` method:
   ```swift
   loginViewModel.withState { (state: LoginState) -> Void in
@@ -185,6 +187,54 @@ There are two ways to subscribe to `State` changes:
         }
     )
     ```
+
+## Async<T: Hashable>
+
+Cyanic can model asynchronous concepts such as a network request or an operation that hasn't finished execucting in the form of the `Async` enum.
+
+It contains the following cases:
+* Unintialized
+* Loading
+* Success
+  * The Success case contains an associated value which is the successful result of the asynchronous operation
+* Failure
+  * The Failure case contains a CyanicError that contains a property called `errorDescription` which contains information about the failure
+
+## Threading in Cyanic
+
+Cyanic aims to make multithreading as easy to work with as possible and removes a lot of non UIKit logic away from the main thread as much as possible and executes work in a background thread. With that said, using Cyanic has a few caveats:
+
+### Accessing State
+
+The following code:
+
+```swift
+withState(of: viewModel) { (state: LoginState) -> Void in
+    ... your logic here ...
+}
+```
+
+accesses the State object in a syncrhronous manner and in the current thread. The State object accessed this way is immutable and will not change within the closure. But other `withState(of: viewModel)` may have different State objects if the State was changed.
+
+```swift
+viewModel.withState { (state: LoginState) -> Void in
+    ... your logic here ...
+}
+```
+
+will execute after all pending `setState` closures are resolved, which means the State will be the latest version at that point in the logic. 
+
+### Mutating State
+
+```swift
+viewModel.setState { (state: inout LoginState) -> Void in
+    ... your logic here ...
+}
+```
+
+When you call `setState` the closure is passed to a background queue. It is not executed synchronously and there may be other State changes which are resolved as well. Your setState must be a pure function meaning when run multiple times it should yield the same result.
+
+When the isDebugMode is enabled, setState will run the closure twice to make sure it the State objects are the same.
 
 ## CyanicViewController
 
