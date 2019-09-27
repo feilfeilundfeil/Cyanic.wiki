@@ -33,6 +33,7 @@ output:
   group: NAME_THE_GROUP_WHERE_YOU_WANT_YOUR_GENERATED_FILES
 args:
   "project": "YOUR_PROJECT_NAME"
+  "isFramework": false
 ```
 
 This will allow Sourcery to figure out which files to read when you run `path/to/your/Pods/Sourcery/bin/sourcery`
